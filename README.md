@@ -156,9 +156,11 @@ Once the paper is accepted, the DOI and ADS entry will be added here.
 
 ## License
 
-PRICM3 is distributed under the MIT License.
+The original PRICM3 framework developed by Yara De Leo is distributed under the
+MIT License (see the `LICENSE` file).
 
-See the `LICENSE` file for details.
+This repository also includes the `pyGCS` software, originally developed by
+C. Kay. The original authorship of `pyGCS` is fully acknowledged.
 
 ---
 
