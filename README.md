@@ -156,7 +156,9 @@ Once the paper is accepted, the DOI and ADS entry will be added here.
 
 ## License
 
-PRICM3 is distributed under the license reported in the LICENSE file included in this repository.
+PRICM3 is distributed under the MIT License.
+
+See the `LICENSE` file for details.
 
 ---
 
