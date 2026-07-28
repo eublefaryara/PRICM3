@@ -89,7 +89,7 @@ Utilities required for GCS visualisation. GCS Python implementation by C. Kay (p
 
 Clone the repository
 
-git clone https://github.com/USERNAME/PRICM3.git
+git clone https://github.com/eublefaryara/PRICM3.git
 
 cd PRICM3
 
