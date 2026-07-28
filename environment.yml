@@ -1,0 +1,18 @@
+name: pricm3
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - ipykernel
+  - python=3.12
+  - notebook
+  - sunpy
+  - astropy
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-image
+  - scipy
+  - sunkit-image
+  - ipympl
+  - jupyterlab
