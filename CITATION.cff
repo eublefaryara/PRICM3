@@ -1,9 +1,11 @@
+
 cff-version: 1.2.0
-title: "PRICM3: Polarization Ratio and Integrated CME 3D Mapping Framework"
+
+title: "PRICM3: A novel Polarization Ratio framework for three-dimensional CME reconstruction"
 
 message: >
-  If you use PRICM3 in your research, please cite this software.
-  If available, please also cite the accompanying scientific publication.
+  If you use PRICM3 in your research, please cite this software
+  and the accompanying scientific publication when available.
 
 type: software
 
@@ -12,10 +14,6 @@ authors:
     given-names: "Yara"
     orcid: "https://orcid.org/0000-0003-2426-2112"
 
-version: "1.0.0"
-
-date-released: 2026-07-28
-
 repository-code: "https://github.com/eublefaryara/PRICM3"
 
 license: MIT
@@ -23,7 +21,6 @@ license: MIT
 keywords:
   - Solar Physics
   - Coronal Mass Ejections
-  - CME
   - Polarization Ratio Technique
   - Thomson Scattering
   - Coronagraphy
@@ -32,11 +29,13 @@ keywords:
   - SOHO
   - STEREO
   - 3D Reconstruction
-  - Point Cloud
+  - Point Clouds
 
 abstract: >
-  PRICM3 is an open-source framework for converting polarization-ratio
-  reconstructions into three-dimensional point clouds in a common
-  heliocentric coordinate system, enabling the comparison of independent
-  reconstructions from different coronagraphs and with Graduated Cylindrical
-  Shell (GCS) forward modeling.
+  PRICM3 is a Python framework that converts Polarization Ratio
+  Technique (PRT) reconstructions into three-dimensional CME point
+  clouds in a common heliocentric coordinate system. It enables
+  the comparison of independent reconstructions obtained from
+  different coronagraphs and their evaluation against Graduated
+  Cylindrical Shell (GCS) forward models.
+
