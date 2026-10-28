@@ -1,169 +1,102 @@
-
 # PRICM3
 
-**PRICM3 (Polarization Ratio Integrated CME 3D Mapping)** is an open-source Python framework developed for the three-dimensional reconstruction, visualization, and quantitative analysis of Coronal Mass Ejections (CMEs) using the Polarization Ratio Technique (PRT).
+**PRICM3 (Polarization Ratio Integrated CME Mapper in 3D)** is a Python framework for reconstructing, visualizing, and comparing three-dimensional coronal mass ejection (CME) point clouds derived from Polarization Ratio Technique (PRT) topographical maps.
 
-Unlike traditional PRT workflows, which produce topographical maps encoding the distance of scattering plasma from the observer's Plane of the Sky (POS), PRICM3 transforms these maps into fully three-dimensional point clouds expressed in a common heliocentric reference frame. This representation enables direct comparison between independent reconstructions obtained from different coronagraphs and viewing geometries and provides a natural interface with forward-modeling techniques such as the Graduated Cylindrical Shell (GCS) model.
+PRICM3 converts PRT-derived distances from each observer's plane of the sky (POS) into 3D point clouds in a common Heliocentric Earth Equatorial (HEEQ) frame. This enables multi-viewpoint comparisons and comparisons with Graduated Cylindrical Shell (GCS) forward-model reconstructions.
 
-The framework has been developed within the context of the Metis instrument onboard Solar Orbiter and has been designed to be easily adaptable to other white-light coronagraphs exploiting Thomson scattering observations.
+## Publication
 
----
+The method and the included 28 October 2021 CME case study are described in:
 
-## Scientific background
+**De Leo et al.**, *“PRICM3: A novel Polarization Ratio framework for three-dimensional CME reconstruction.”* Manuscript under revision for **The Astrophysical Journal Supplement Series (ApJS)**.
 
-The Polarization Ratio Technique (PRT) exploits the polarization properties of Thomson-scattered white-light emission to infer the location of scattering plasma along the observer's line of sight.
+A journal reference and DOI will be added when available. Please also cite the archived software release once its Zenodo DOI has been assigned.
 
-PRICM3 extends the classical PRT approach by converting conventional topographical maps into explicit three-dimensional point clouds. These point clouds can then be directly compared, combined, and analysed in a common heliocentric coordinate system, providing a flexible framework for multi-viewpoint CME studies.
+## Included case study
 
-The methodology implemented in this repository is described in
+The example notebook, `PRICM3_case_study_20211028.ipynb`, uses PRT maps and total-brightness (tB) FITS observations from **SOHO/LASCO C2**, **STEREO-A/COR2**, and **Solar Orbiter/Metis** for the CME of 28 October 2021. The notebook demonstrates the observer-dependent POS geometry, interactive CME region-of-interest (ROI) selection, conversion to HEEQ point clouds, filtering, GCS comparisons, uncertainty analyses, and optional figure and point-cloud exports.
 
-De Leo et al.,
-"PRICM3: A novel Polarization Ratio framework for three-dimensional CME reconstruction"
-(submitted).
+## Repository layout
 
----
-
-## Main capabilities
-
-PRICM3 provides tools for
-
-• reading and displaying PRT topographical maps;
-
-• extracting CME regions of interest;
-
-• converting PRT reconstructions into three-dimensional point clouds;
-
-• transforming point clouds into a common heliocentric coordinate system (HEEQ);
-
-• visualizing spacecraft observing geometries and reconstructed clouds;
-
-• comparing independent reconstructions obtained from different coronagraphs;
-
-• computing centroid propagation directions;
-
-• comparing reconstructed propagation directions with GCS forward-model results;
-
-• estimating reconstruction uncertainties;
-
-• generating publication-quality figures.
-
----
-
-## Repository structure
-
+```text
 PRICM3/
-
-│
-
-├── pricm3.py
-Main backend containing all framework functions.
-
-├── PRICM3_case_study_20211028.ipynb
-Example notebook reproducing the case study presented in the accompanying publication.
-
-├── input_data/
-Example input data.
-
-├── point_clouds/
-Generated point clouds.
-
-├── outputs/
-Output figures and analysis products.
-
-├── pyGCS_gehme/
-Utilities required for GCS visualisation. GCS Python implementation by C. Kay (private communication)
-
-├── README.md
-
+├── PRICM3_case_study_20211028.ipynb  # Main interactive case study
+├── pricm3.py                         # Reusable PRICM3 functions
+├── input_data/                       # Example FITS observations
+│   ├── LASCO_C2/{tB,z}/
+│   ├── Metis/{tB,z}/
+│   └── STA_COR2/{tB,z}/
+├── output/                           # Generated figures and point clouds
+│   ├── figures/
+│   └── point_clouds/{npz,json}/
+├── pyGCS_gehme/                      # Bundled GCS-related utilities
 ├── requirements.txt
-
 ├── environment.yml
-
-├── LICENSE
-
-└── CITATION.cff
-
----
+├── LICENSE.txt
+└── README.md
+```
 
 ## Installation
 
-Clone the repository
+Use **Python 3.12** and preferably **JupyterLab** (the classic Jupyter Notebook is also supported if the interactive Matplotlib backend is available).
 
-git clone https://github.com/eublefaryara/PRICM3.git
+### Option A: Conda (recommended)
 
-cd PRICM3
+From the repository root:
 
-Install the required Python packages
-
-pip install -r requirements.txt
-
-Alternatively, create the Conda environment
-
+```bash
 conda env create -f environment.yml
-
 conda activate pricm3
+jupyter lab
+```
 
----
+### Option B: pip
 
-## Quick start
+Create and activate a Python virtual environment, then run:
 
-Import the backend
+```bash
+python -m pip install -r requirements.txt
+jupyter lab
+```
 
-import pricm3 as pr
+> **Interactive plotting:** The case-study notebook starts with `%matplotlib widget`. This requires `ipympl` and a compatible Jupyter frontend. The polygon ROI selection must be performed interactively; it is not a fully unattended notebook.
 
-The notebook
+## Running the notebook
 
-PRICM3_case_study_20211028.ipynb
+1. Start JupyterLab **from the `PRICM3` repository root**, so the notebook's `Path.cwd()` resolves to this directory.
+2. Open `PRICM3_case_study_20211028.ipynb` and select the `pricm3` Conda kernel (or the Python environment where dependencies were installed).
+3. Run the cells in order. Review the listed input FITS files and the file-selection indices before loading the observations.
+4. At each interactive ROI-selection step, draw a polygon around the CME and click **Save mask** before proceeding. Use **Clear** to restart a selection.
+5. Optional export cells write figures to `output/figures/` and point clouds to `output/point_clouds/npz/` or `output/point_clouds/json/`. Some exports are controlled by Boolean flags; the LASCO C2 example writes its NPZ and JSON files when those cells are executed.
 
-provides a complete example reproducing the workflow presented in the accompanying publication.
+To reload edits made to the backend in a running notebook:
 
-If modifications are made to the backend while working in the notebook, reload the module before re-running the examples
-
+```python
 import importlib
-
+import pricm3 as pr
 importlib.reload(pr)
+```
 
----
+## Data and output formats
 
-## Coordinate systems
+The input `tB` and `z` maps are stored as FITS files under instrument-specific subdirectories. PRICM3 point clouds are represented in **HEEQ coordinates**, with positions in solar radii. The example notebook can export NumPy `.npz` files for analysis and `.json` files for use with compatible visualization workflows, including JHelioviewer-based tools.
 
-PRICM3 internally represents reconstructed point clouds in a common Heliocentric Earth Equatorial (HEEQ) reference frame.
+The PRT maps and total-brightness images are supplied as **case-study inputs**; the notebook does not derive the PRT topographical maps from raw polarized images.
 
-Observer-dependent Plane-of-Sky (POS) coordinates are transformed into HEEQ coordinates using spacecraft ephemerides stored in the image metadata.
+## Reproducibility notes
 
-This common reference frame enables direct comparison between observations acquired from different spacecraft.
-
----
-
-## Example dataset
-
-The repository includes the data required to reproduce the case study discussed in the accompanying publication.
-
-Additional datasets can be processed by supplying the corresponding PRT topographical maps and image metadata.
-
----
-
-## Citation
-
-If you use PRICM3 in published work, please cite
-
-De Leo et al.,
-"PRICM3: A novel Polarization Ratio framework for three-dimensional CME reconstruction"
-
-Once the paper is accepted, the DOI and ADS entry will be added here.
-
----
+- The notebook includes **interactive** ROI choices; rerunning it may require reproducing the selected polygons.
+- The example file-selection indices assume the supplied input directory contents and ordering; verify them if you add or replace files.
+- The bundled `pyGCS_gehme` directory contains GCS-related utilities and platform-specific components. Check their upstream provenance, redistribution permissions, and platform requirements before public release; the MIT license below applies to original PRICM3 code and does not automatically relicense third-party components.
 
 ## License
 
-The original PRICM3 framework developed by Yara De Leo is distributed under the
-MIT License (see the `LICENSE` file).
+The original PRICM3 software is distributed under the **MIT License**; see [`LICENSE.txt`](LICENSE.txt). Third-party components and observational data may be subject to separate terms.
 
-This repository also includes the `pyGCS` software, originally developed by
-C. Kay. The original authorship of `pyGCS` is fully acknowledged.
+## Citation
 
----
+Please cite the **De Leo et al. PRICM3 methodology paper** (see [Publication](#publication)). After the repository is archived on Zenodo, please also cite the **version-specific software DOI**. The final bibliographic information will be added here when available.
 
-## Acknowledgements
+## Contact
 
-If PRICM3 contributes to your scientific work, we would appreciate citation of both the accompanying publication and this software repository.
+For scientific questions or issues, please use the repository's issue tracker once the public GitHub repository is available.

@@ -1,12 +1,4 @@
-# PRICM3 runtime and notebook dependencies
-#
-# Install with:
-#     python -m pip install -r requirements.txt
-#
-# The versions are intentionally left unpinned for the first repository release.
-# A fully reproducible Conda environment will be provided separately in
-# environment.yml.
-
+# PRICM3 and interactive Jupyter notebook dependencies
 numpy
 scipy
 pandas
@@ -14,10 +6,14 @@ matplotlib
 astropy
 sunpy
 jupyterlab
+notebook
+ipykernel
 ipython
 ipywidgets
+ipympl
+scikit-image
+sunkit-image
 
-# Optional dependencies for the standalone pyGCS graphical interface.
-# They are not required for the main PRICM3 case-study notebook.
+# Optional: standalone GCS GUI dependencies (not needed for main notebook)
 # PyQt5
 # pyqtgraph
